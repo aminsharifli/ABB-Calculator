@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Abb-Calculator</title>
+</head>
+<body>
+    <div class="indi-hesab">
+        <h1>İndi Hesablayın</h1>
+
+        <div class="butonlar">
+            <button id="kBtn" class="active" onclick="kredit()">Kredit</button>
+            <button id="dBtn" onclick="depozit()">Depozit</button>
+            <button id="aBtn" onclick="avto()">Avtomobil krediti</button>
+            <button id="iBtn" onclick="ipoteka()">İpoteka</button>
+        </div>
+
+        <!-- KREDIT  -->
+        <div id="kCal" class="calculator kredit active-box">
+            <div class="hesab">
+                <!-- SOL TƏRƏF -->
+                <div class="deyerler">
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Məbləğ</span>
+                            <span class="pul" id="ntc1">10000 ₼</span>
+                        </div>
+                        <input id="meb" oninput="hesabla()" type="range" min="300" max="50000" value="10000">
+                        <div class="azn">
+                            <span>300 ₼</span>
+                            <span>50000 ₼</span>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Müddət</span>
+                            <span id="ntc2" class="pul">12 ay</span>
+                        </div>
+                        <input id="mud" oninput="hesabla()" type="range" min="3" max="59" value="12">
+                        <div class="azn">
+                            <span>3 ay</span>
+                            <span>59 ay</span>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Faiz dərəcəsi</span>
+                            <span id="ntc3" class="pul">12 %</span>
+                        </div>
+                        <input id="fz" oninput="hesabla()" type="range" min="10.9" max="37.7" step="0.1" value="12">
+                        <div class="azn">
+                            <span>10.9 %</span>
+                            <span>37.7 %</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ayliq">
+                    <div class="netice">
+                        <h4>Aylıq kredit ödənişi</h4>
+                        <h2 id="Untc">888.49 ₼</h2>
+                        <a href="#">Davam et</a>
+                    </div>
+                    <p class="reset">İlkin hesablama</p>
+                </div>
+            </div>
+        </div>
+        <!-- DEPOZIT -->
+        <div id="dCal" class="calculator depozit">
+            <div class="hesab">
+                <div class="deyerler">
+                    <div class="secimler">
+                        <div class="tip">
+                            <button id="hay" class="active" onclick="heray()">Hər ay</button>
+                            <button id="hil" onclick="heril()">Hər il</button>
+                        </div>
+                        <div class="valyuta">
+                            <button id="azn" class="active" onclick="AZN()">AZN</button>
+                            <button id="usd" onclick="USD()">USD</button>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Məbləğ</span>
+                            <span><span id="deyisenPul" class="pul">10000</span><span id="pulTip"> ₼</span></span>
+                        </div>
+                        <input id="hesabPULL" oninput="hesablaPul()" type="range" min="300" max="3000000" value="10000">
+                        <div class="azn">
+                            <span>300 ₼</span>
+                            <span>3000000 ₼</span>
+                        </div>
+                    </div>
+                    <div class="muddet">
+                        <span>Müddət</span>
+                        <div class="muddet-secim">
+                            <div id="muddet1">
+                                <button onclick="muddett(this)" class="active">3</button>
+                                <button onclick="muddett(this)">6</button>
+                                <button onclick="muddett(this)">12</button>
+                                <button onclick="muddett(this)">18</button>
+                                <button onclick="muddett(this)">24</button>
+                                <button onclick="muddett(this)">36</button>
+                            </div>
+                            <div id="muddet2">
+                                <button onclick="muddett(this)">1</button>
+                                <button onclick="muddett(this)" class="active">3</button>
+                                <button onclick="muddett(this)">6</button>
+                                <button onclick="muddett(this)">12</button>
+                                <button onclick="muddett(this)">18</button>
+                                <button onclick="muddett(this)">24</button>
+                                <button onclick="muddett(this)">36</button>
+                            </div>
+                            <div id="muddet3">
+                                <button onclick="muddett(this)" class="active">3</button>
+                                <button onclick="muddett(this)">6</button>
+                                <button onclick="muddett(this)">12</button>
+                                <button onclick="muddett(this)">18</button>
+                            </div>
+                            <div id="muddet4">
+                                <button onclick="muddett(this)">1</button>
+                                <button onclick="muddett(this)" class="active">3</button>
+                                <button onclick="muddett(this)">6</button>
+                                <button onclick="muddett(this)">12</button>
+                                <button onclick="muddett(this)">18</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ayliq">
+                    <div class="netice depozit-netice">
+                        <h4>Ümumi qazanc</h4>
+                        <h2 id="umQazanc">200.00 ₼</h2>
+                        <div class="alt-melumat">
+                            <div>
+                                <p>Hər ay ödənilən faiz</p>
+                                <span id="odeFaiz">66.67 ₼</span>
+                            </div>
+                            <div>
+                                <p>Faiz dərəcəsi</p>
+                                <span id="Faiz">8 %</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="reset">İlkin hesablama</p>
+                </div>
+            </div>
+        </div>
+        <!-- AVTO -->
+        <div id="aCal" class="calculator avto">
+            <div class="hesab">
+                <div class="deyerler">
+                    <div class="secimler">
+                        <div class="tip">
+                            <button id="elec" class="active" onclick="Elektrik()">Elektrik</button>
+                            <button id="hibr" onclick="Hibrid()">Hibrid</button>
+                            <button id="dige" onclick="Diger()">Digər</button>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Avtomobilin qiyməti</span>
+                            <span id="aQiymet" class="pul">50000 ₼</span>
+                        </div>
+                        <input id="avtoQiymet" oninput="avtoHesab()" type="range" min="300" max="500000" value="50000">
+                        <div class="azn">
+                            <span>300 ₼</span>
+                            <span>500000 ₼</span>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>İlkin ödəniş faizi</span>
+                            <span id="odenisFai" class="pul">20 %</span>
+                        </div>
+                        <input id="ilkOden" oninput="avtoHesab()" type="range" min="10" max="90" value="20">
+                        <div class="azn">
+                            <span>10 %</span>
+                            <span>90 %</span>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Kredit müddəti</span>
+                            <span id="kreditAy" class="pul">24 ay</span>
+                        </div>
+                        <input id="kreditMud" oninput="avtoHesab()" type="range" min="3" max="60" value="24">
+                        <div class="azn">
+                            <span>3 ay</span>
+                            <span>60 ay</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ayliq">
+                    <div class=" wt netice depozit-netice">
+                        <h4>Aylıq kredit ödənişi</h4>
+                        <h2 id="ayliqOdenis">1920.52 ₼</h2>
+                        <div class="alt-melumat">
+                            <div>
+                                <p>Kredit məbləği</p>
+                                <span id="kreditMeblegi">40000 ₼</span>
+                            </div>
+                            <div>
+                                <p>İllik faiz dərəcəsi</p>
+                                <span id="ilkFaizDerecesi">14 %</span>
+                            </div>
+                        </div>
+                        <div class="alt-melumat">
+                            <div>
+                                <p>Komissiya (0.5%, min 20 AZN)</p>
+                                <span id="komissiya">2000 ₼</span>
+                            </div>
+                            <div>
+                                <p>Ümumi ödəniş</p>
+                                <span id="ayliqUmumiOdenis">46092.48 ₼</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="reset">İlkin hesablama</p>
+                </div>
+            </div>
+        </div>
+        <!-- IPOTEKA -->
+        <div id="iCal" class="calculator ipoteka">
+            <div class="hesab">
+                <div class="deyerler">
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Kredit məbləği</span>
+                            <span id="ipMebleg" class="pul">100000 ₼</span>
+                        </div>
+                        <input id="kredMEBLEGLERİ" oninput="ipotekaHesab()" type="range" min="1" max="500000" value="100000">
+                        <div class="azn">
+                            <span>1 ₼</span>
+                            <span>500000 ₼</span>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>Müddət</span>
+                            <span id="ipMuddet" class="pul">12 il</span>
+                        </div>
+                        <input id="MuddetİL" oninput="ipotekaHesab()" type="range" min="1" max="25" value="12">
+                        <div class="azn">
+                            <span>1 il</span>
+                            <span>25 il</span>
+                        </div>
+                    </div>
+                    <div class="blok">
+                        <div class="yazilar">
+                            <span>İllik faiz dərəcəsi</span>
+                        </div>
+                        <div class="ip-faiz-btn">
+                            <button id="faiz4" onclick="faizeBax4()" class="active">4%</button>
+                            <button id="faiz7" onclick="faizeBax7()">7%</button>
+                            <button id="faiz8" onclick="faizeBax8()">8%</button>
+                            <button id="faiz11" onclick="faizeBax11()">11%</button>
+                            <button id="faiz12" onclick="faizeBax12()">12%</button>
+                            <button id="faiz13" onclick="faizeBax13()">13%</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ayliq">
+                    <div class="netice">
+                        <h4>Aylıq kredit ödənişi</h4>
+                        <h2 id="AyliqKreditOdenis">875.53 ₼</h2>
+                        <div class="alt-melumat">
+                            <div>
+                                <p>Kredit məbləği</p>
+                                <span id="KreditMeblegleri">100000 ₼</span>
+                            </div>
+                            <div>
+                                <p>İllik faiz dərəcəsi</p>
+                                <span id="İlkinFaziDERECESİ">4 %</span>
+                            </div>
+                        </div>
+                        <a href="#">Davam et</a>
+                    </div>
+                    <p class="reset">İlkin hesablama</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/ipoteka.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/kredit.js"></script>
+    <script src="js/depozit.js"></script>
+    <script src="js/avto.js"></script>
+</body>
+</html>
