@@ -25,6 +25,9 @@ function avtoHesab(){
     ayliqUmumiOdenis.innerHTML = (odemeliOlunan*e1).toFixed(2) + " ₼"
     kreditMeblegi.innerHTML = KreditQiymet.toFixed(2) + " ₼"
     komissiya.innerHTML = (KreditQiymet*0.005).toFixed(2) + " ₼"
+    aQiymet.innerHTML = q1 + " ₼"
+    odenisFai.innerHTML = w1 + " %"
+    kreditAy.innerHTML = e1 + " ay"
 }
 function Elektrik() {
     elec.classList.add("active")
